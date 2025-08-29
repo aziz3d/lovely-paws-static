@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovely Paws - Adopt</title>
+    <link rel="icon" href="favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Lovely Paws</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="adopt.html">Adopt</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="adopt-page">
+            <div class="container">
+                <h1>Adopt a Friend</h1>
+                <div class="filters">
+                    <label for="animal-type">Filter by Type:</label>
+                    <select id="animal-type">
+                        <option value="all">All</option>
+                        <option value="dog">Dog</option>
+                        <option value="cat">Cat</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="animal-grid">
+                    <!-- Animals will be loaded here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lovely Paws. All rights reserved. Developer <a href="http://pixelandcode.pro">Aziz Khan</a></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animalGrid = document.querySelector('.adopt-page .animal-grid');
+            const animalTypeFilter = document.getElementById('animal-type');
+
+            function displayAnimals(filter = 'all') {
+                animalGrid.innerHTML = ''; // Clear current animals
+                if (typeof animals !== 'undefined') {
+                    const filteredAnimals = animals.filter(animal => {
+                        return filter === 'all' || animal.type === filter;
+                    });
+
+                    filteredAnimals.forEach(animal => {
+                        const animalCard = document.createElement('div');
+                        animalCard.classList.add('animal-card');
+                        animalCard.innerHTML = `
+                            <img src="${animal.image}" alt="${animal.name}">
+                            <h3>${animal.name}</h3>
+                            <p>Age: ${animal.age}</p>
+                            <p>Breed: ${animal.breed}</p>
+                            <button class="btn primary-btn">Adopt Me</button>
+                        `;
+                        animalGrid.appendChild(animalCard);
+                    });
+                }
+            }
+
+            animalTypeFilter.addEventListener('change', (event) => {
+                displayAnimals(event.target.value);
+            });
+
+            displayAnimals(); // Initial display
+        });
+    </script>
+</body>
+</html>

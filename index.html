@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovely Paws - Home</title>
+    <link rel="icon" href="favicon/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">Lovely Paws</a></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="adopt.html">Adopt</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="get-involved.html">Get Involved</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Give a Loving Home to a Paw Friend</h1>
+                <p>Every animal deserves a second chance. Adopt, foster, or donate today!</p>
+                <div class="hero-buttons">
+                    <a href="adopt.html" class="btn primary-btn">Adopt Now</a>
+                    <a href="get-involved.html" class="btn secondary-btn">Donate Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section class="intro">
+            <div class="container">
+                <h2>About Lovely Paws</h2>
+                <p>Lovely Paws is dedicated to rescuing, rehabilitating, and rehoming animals in need. We believe every animal deserves a loving and safe environment. Our mission is to connect compassionate individuals with wonderful pets, creating forever families.</p>
+            </div>
+        </section>
+
+        <!-- Highlighted Animals Section -->
+        <section class="highlighted-animals">
+            <div class="container">
+                <h2>Our Featured Friends</h2>
+                <div class="animal-grid">
+                    <!-- Animals will be loaded here by JavaScript -->
+                </div>
+                <div class="text-center">
+                    <a href="adopt.html" class="btn primary-btn">View All Adoptable Animals</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section class="quick-links">
+            <div class="container">
+                <h2>Get Involved</h2>
+                <div class="links-grid">
+                    <a href="adopt.html" class="link-card">
+                        <h3>Adopt a Pet</h3>
+                        <p>Find your new best friend.</p>
+                    </a>
+                    <a href="get-involved.html" class="link-card">
+                        <h3>Donate</h3>
+                        <p>Support our rescue efforts.</p>
+                    </a>
+                    <a href="get-involved.html" class="link-card">
+                        <h3>Volunteer</h3>
+                        <p>Lend a helping hand.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Lovely Paws. All rights reserved. Developer <a href="http://pixelandcode.pro">Aziz Khan</a></p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const animalGrid = document.querySelector('.highlighted-animals .animal-grid');
+            if (animalGrid && typeof animals !== 'undefined') {
+                // Display first 3 animals as highlighted
+                animals.slice(0, 3).forEach(animal => {
+                    const animalCard = document.createElement('div');
+                    animalCard.classList.add('animal-card');
+                    animalCard.innerHTML = `
+                        <img src="${animal.image}" alt="${animal.name}">
+                        <h3>${animal.name}</h3>
+                        <p>Age: ${animal.age}</p>
+                        <p>Breed: ${animal.breed}</p>
+                        <button class="btn primary-btn">Adopt Me</button>
+                    `;
+                    animalGrid.appendChild(animalCard);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
